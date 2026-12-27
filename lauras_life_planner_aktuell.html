@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#593044">
+<title>Laura’s Life Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
+:root{
+ --wine:#593044;--wine2:#805267;--rose:#d7aeb7;--pink:#f4e7e8;--sage:#dfe8dc;--sage-ink:#536b58;
+ --cream:#f8f5ef;--paper:#fffefa;--butter:#f5edcf;--blue:#e1eaf0;--terracotta:#eedbd1;
+ --ink:#382d32;--muted:#8d8182;--line:#eee7e2;--shadow:0 12px 35px rgba(65,39,49,.07);--radius:19px;
+}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.55 'DM Sans',Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:258px minmax(0,1fr)}
+.sidebar{background:var(--wine);color:#fff8f4;padding:28px 17px 18px;display:flex;flex-direction:column;gap:25px;min-height:100vh}
+.brand{padding:2px 12px}.brand-kicker{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#d9bdc7}.brand h1{font:30px/1.05 'Playfair Display',Georgia,serif;margin:10px 0 7px}.brand p{font-size:11px;color:#e2cfd5;margin:0}
+.nav-label{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#c8aab5;padding:8px 13px 4px}
+nav{display:grid;gap:4px}.navbtn{border:0;background:transparent;color:#eadde1;border-radius:12px;padding:10px 12px;text-align:left;display:flex;align-items:center;gap:12px;font-size:12px;transition:.15s}
+.navbtn:hover,.navbtn.active{background:#ffffff1b;color:white}.navicon{width:18px;text-align:center;font-size:15px}
+.sidebar-foot{margin-top:auto;border-top:1px solid #ffffff25;padding:15px 12px 0;color:#d8c2c9;font-size:10px}
+main{width:100%;max-width:1500px;margin:0 auto;padding:32px clamp(18px,4vw,58px) 60px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:27px}.kicker{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine2);font-weight:700}
+.topbar h2{font:30px 'Playfair Display',Georgia,serif;margin:5px 0 0}.date{font-size:12px;color:var(--muted);margin-top:3px}.avatar{height:42px;width:42px;border-radius:50%;background:var(--pink);color:var(--wine);display:grid;place-items:center;font:20px 'Playfair Display',serif}
+.page{display:none}.page.active{display:block}.pageintro{margin:0 0 22px}.pageintro h2{font:30px 'Playfair Display',Georgia,serif;margin:0 0 3px}.pageintro p{margin:0;color:var(--muted);font-size:13px}
+.hero{background:linear-gradient(112deg,#593044,#84586c);color:white;padding:26px 30px;border-radius:23px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);margin-bottom:20px}
+.hero .kicker{color:#e9cbd5}.hero h3{font:27px 'Playfair Display',Georgia,serif;margin:5px 0}.hero p{color:#f0dfe4;margin:0;font-size:12px}.hero-mark{font:42px Georgia,serif;color:#f1dce3}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}
+.c8{grid-column:span 8}.c6{grid-column:span 6}.c4{grid-column:span 4}.c12{grid-column:span 12}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.card h3{font:19px 'Playfair Display',Georgia,serif;margin:0}.hint{font-size:11px;color:var(--muted)}
+.btn{border:0;background:var(--wine);color:white;border-radius:10px;padding:9px 13px;font-size:11px;font-weight:700}.btn:hover{background:var(--wine2)}.btn.soft{background:var(--pink);color:var(--wine)}.btn.light{background:#fff;border:1px solid var(--line);color:var(--wine)}.btn.small{padding:6px 9px}
+.tasklist,.stack{display:grid;gap:8px}.task{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{accent-color:var(--wine);width:16px;height:16px}.task.done .tasktext{text-decoration:line-through;color:#aaa}.tasktext{flex:1}.tag{border-radius:20px;background:var(--pink);color:var(--wine2);font-size:10px;padding:4px 8px;white-space:nowrap}
+.empty{padding:14px 0;color:var(--muted);font-size:12px}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:13px 10px;border-radius:13px;background:#faf1ef}.stat:nth-child(2){background:#f0f4ed}.stat:nth-child(3){background:#f5f0e5}.stat b{display:block;font:25px 'Playfair Display',Georgia,serif;color:var(--wine)}.stat span{font-size:10px;color:var(--muted)}
+.progress{height:6px;background:#f0e9e5;border-radius:10px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;background:var(--rose);border-radius:10px}
+.projectrow,.itemrow{padding:11px 0;border-bottom:1px solid var(--line)}.projectrow:last-child,.itemrow:last-child{border:0}.projecttop,.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.projectname{font-weight:700}.quickgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{border:1px solid var(--line);background:#fffaf7;border-radius:13px;padding:13px;text-align:left;color:var(--ink)}.quick b{display:block;color:var(--wine);font-size:12px}.quick small{color:var(--muted);font-size:10px}
+.tiles{display:grid;grid-template-columns:1.3fr 1fr;gap:13px;margin:0 0 18px}.image-tile{min-height:135px;border-radius:17px;padding:17px;display:flex;flex-direction:column;justify-content:end;position:relative;overflow:hidden;background:linear-gradient(135deg,#987582,#d4b8b8);background-size:cover;background-position:center;color:white;cursor:pointer}.image-tile:nth-child(2){background-image:linear-gradient(135deg,#788a79,#d1c6ac)}.image-tile b{font:21px 'Playfair Display',Georgia,serif;text-shadow:0 1px 8px #0005}.image-tile small{font-size:10px;text-shadow:0 1px 8px #0005}.image-tile input,.visiontile input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.visiongrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.visiontile{height:145px;border-radius:14px;padding:14px;display:flex;align-items:end;position:relative;overflow:hidden;background:linear-gradient(135deg,#b38e9b,#e0c7c3);background-size:cover;background-position:center;color:white;cursor:pointer}.visiontile:nth-child(2){background-image:linear-gradient(135deg,#84947d,#d7c7ae)}.visiontile:nth-child(3){background-image:linear-gradient(135deg,#b78c73,#e5cbb7)}.visiontile:nth-child(4){background-image:linear-gradient(135deg,#77718d,#c6b8cf)}.visiontile span{font:18px 'Playfair Display',Georgia,serif;text-shadow:0 1px 8px #0006}
+.callout{border-left:3px solid var(--rose);background:#f8efed;padding:12px 14px;border-radius:0 11px 11px 0;color:#68585d;font-size:12px;margin-bottom:15px}.callout b{color:var(--wine)}
+.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:grid;gap:5px;margin:10px 0}.field label{font-size:10px;color:var(--muted);font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:var(--ink);outline-color:var(--rose)}textarea{resize:vertical}
+.row-actions{display:flex;gap:7px;align-items:center}.iconbtn{border:0;background:transparent;color:var(--muted);font-size:17px;padding:3px}
+.modalback{display:none;position:fixed;inset:0;background:#21121c88;z-index:10;align-items:center;justify-content:center;padding:16px}.modalback.show{display:flex}.modal{width:min(490px,100%);background:var(--paper);border-radius:20px;padding:23px;box-shadow:0 25px 80px #0004;max-height:90vh;overflow:auto}.modal h3{font:23px 'Playfair Display',Georgia,serif;margin:0 0 12px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.range{display:grid;grid-template-columns:1fr 1fr 25px;gap:8px;align-items:center;padding:7px 0;font-size:11px}.range input{width:100%;accent-color:var(--wine)}.range output{color:var(--wine);font-weight:700;text-align:right}
+.palette{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.swatch{height:34px;width:34px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #ddd}.swatch.selected{box-shadow:0 0 0 2px var(--wine)}
+.recipegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.recipe{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fffaf6}.recipe b{color:var(--wine);display:block}.recipe small{color:var(--muted)}
+.calendar-list{display:grid;gap:9px}.event{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:13px}.eventtime{font-size:11px;color:var(--wine);font-weight:700}.eventname{font-weight:700}.eventmeta{font-size:10px;color:var(--muted)}
+.notice{background:#f1f5ef;border:1px solid #e1e9dd;border-radius:13px;padding:13px;font-size:11px;color:#566a57;margin-top:13px}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{min-height:auto;position:sticky;top:0;z-index:4;padding:9px 10px;display:block}.brand,.sidebar-foot,.nav-label{display:none}nav{display:flex;overflow-x:auto;gap:4px}.navbtn{white-space:nowrap;padding:9px 11px;font-size:11px}.c8,.c6,.c4{grid-column:span 12}main{padding:22px 15px 45px}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}.hero{padding:21px}.hero-mark{display:none}.topbar h2{font-size:26px}.card{padding:15px}.visiontile{height:115px}.event{grid-template-columns:52px 1fr auto}.formrow{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-kicker">Dein persönlicher Begleiter</div><h1>Laura’s<br>Life Planner</h1><p>Ein Leben, das sich nach dir anfühlt</p></div>
+ <div><div class="nav-label">Dein Alltag</div><nav id="nav">
+  <button class="navbtn active" data-page="dashboard"><span class="navicon">⌂</span>Dashboard</button>
+  <button class="navbtn" data-page="calendar"><span class="navicon">▦</span>Kalender</button>
+  <button class="navbtn" data-page="tasks"><span class="navicon">☷</span>Aufgaben</button>
+  <button class="navbtn" data-page="projects"><span class="navicon">◇</span>Projekte & Ziele</button>
+  <button class="navbtn" data-page="vision"><span class="navicon">✧</span>Vision & Lebensrad</button>
+  <div class="nav-label">Dein Leben</div>
+  <button class="navbtn" data-page="wellness"><span class="navicon">♡</span>Gesundheit & Self-Care</button>
+  <button class="navbtn" data-page="kitchen"><span class="navicon">♧</span>Ernährung & Küche</button>
+  <button class="navbtn" data-page="home-life"><span class="navicon">⌂</span>Zuhause & Freizeit</button>
+  <button class="navbtn" data-page="growth"><span class="navicon">✿</span>Persönliches Wachstum</button>
+  <button class="navbtn" data-page="training"><span class="navicon">✎</span>MFA-Ausbildung</button>
+  <div class="nav-label">Dein Planner</div>
+  <button class="navbtn" data-page="capture"><span class="navicon">＋</span>Quick Capture</button>
+  <button class="navbtn" data-page="design"><span class="navicon">❀</span>Design-Werkstatt</button>
+ </nav></div>
+ <div class="sidebar-foot">BORDEAUX BLUSH · DEIN TEMPO · DEIN WEG</div>
+</aside>
+<main>
+ <header class="topbar"><div><div class="kicker">Dein Raum · Dein Tempo</div><h2 id="pageTitle">Schön, dass du da bist</h2><div class="date" id="dateText"></div></div><div class="avatar">L</div></header>
+
+<section class="page active" id="dashboard">
+ <div class="hero"><div><div class="kicker">Ein kleiner Moment nur für dich</div><h3 id="quoteMain">Du musst nicht alles heute schaffen.</h3><p id="quoteSub">Ein kleiner Schritt ist auch ein Fortschritt.</p></div><div class="hero-mark">✧</div></div>
+ <div class="tiles">
+  <label class="image-tile" id="dashPhoto1"><b>Deine Vision</b><small>Bild anklicken und eigenes Foto einsetzen</small><input type="file" accept="image/*" onchange="setImage(event,'dashPhoto1')"></label>
+  <label class="image-tile" id="dashPhoto2"><b>Dein Wohlfühlmoment</b><small>Bild anklicken und eigenes Foto einsetzen</small><input type="file" accept="image/*" onchange="setImage(event,'dashPhoto2')"></label>
+ </div>
+ <div class="grid">
+  <div class="card c8"><div class="cardhead"><h3>Heute für dich</h3><button class="btn soft" onclick="openModal('task')">＋ Aufgabe</button></div><div id="dashTasks" class="tasklist"></div></div>
+  <div class="card c4"><div class="cardhead"><h3>Dein Überblick</h3></div><div class="statgrid"><div class="stat"><b id="openCount">0</b><span>Offen</span></div><div class="stat"><b id="doneCount">0</b><span>Erledigt</span></div><div class="stat"><b id="projectCount">0</b><span>Projekte</span></div></div></div>
+  <div class="card c6"><div class="cardhead"><h3>Was gerade wächst</h3><button class="btn light small" onclick="go('projects')">Alle ansehen</button></div><div id="dashProjects"></div></div>
+  <div class="card c6"><div class="cardhead"><h3>Deine nächsten Termine</h3><button class="btn light small" onclick="go('calendar')">Kalender</button></div><div id="dashEvents"></div></div>
+  <div class="card c12"><div class="cardhead"><h3>Schnellzugriff</h3><span class="hint">Halte fest, was dir gerade einfällt</span></div><div class="quickgrid">
+   <button class="quick" onclick="go('capture')"><b>＋ Quick Capture</b><small>Gedanken, Ideen und Aufgaben sammeln</small></button>
+   <button class="quick" onclick="openModal('goal')"><b>✧ Ein Ziel setzen</b><small>Was möchtest du verändern?</small></button>
+   <button class="quick" onclick="go('vision')"><b>♡ Lebensrad</b><small>Wie fühlt sich dein Leben gerade an?</small></button>
+   <button class="quick" onclick="go('kitchen')"><b>♧ Küche</b><small>Rezepte und Essensideen</small></button>
+  </div></div>
+ </div>
+</section>
+
+<section class="page" id="calendar">
+ <div class="pageintro"><h2>Dein Kalender</h2><p>Termine, Schichten und Raum für dich</p></div>
+ <div class="callout"><b>Kalender im Blick behalten:</b> Du kannst hier Termine verwalten und eine Kalenderdatei (.ics) importieren oder exportieren. Eine automatische, bidirektionale iCloud-Synchronisierung benötigt zusätzlich eine sichere Server-Anbindung – sie ist in dieser reinen HTML-Version noch nicht aktiv.</div>
+ <div class="grid">
+  <div class="card c4"><h3>Termin hinzufügen</h3><div class="field"><label>Titel</label><input id="eventTitle" placeholder="z. B. Spätdienst"></div><div class="formrow"><div class="field"><label>Datum</label><input id="eventDate" type="date"></div><div class="field"><label>Uhrzeit</label><input id="eventTime" type="time"></div></div><div class="field"><label>Kategorie</label><select id="eventCategory"><option>Privat</option><option>Arbeit / Schicht</option><option>Ausbildung</option><option>Gesundheit</option><option>Freizeit</option></select></div><div class="field"><label>Notiz</label><input id="eventNote" placeholder="Optional"></div><button class="btn" onclick="addEvent()">Termin speichern</button>
+   <div class="notice">Tipp: Exportiere deine Termine als .ics und importiere sie in den Apple-Kalender. Änderungen werden dabei nicht automatisch zurück synchronisiert.</div>
+  </div>
+  <div class="card c8"><div class="cardhead"><h3>Deine Termine</h3><div class="row-actions"><button class="btn light small" onclick="document.getElementById('icsFile').click()">.ics importieren</button><input id="icsFile" type="file" accept=".ics,text/calendar" hidden onchange="importICS(event)"><button class="btn soft small" onclick="exportICS()">.ics exportieren</button></div></div><div id="eventList" class="calendar-list"></div></div>
+ </div>
+</section>
+
+<section class="page" id="tasks"><div class="pageintro"><h2>Deine Aufgaben</h2><p>Alles an einem Ort – ohne dich zu überfordern</p></div><div class="callout"><b>Kleine Schritte zählen.</b> Priorisiere, was wirklich wichtig ist, und plane bewusst nicht jede Minute voll.</div><div class="card"><div class="cardhead"><h3>Aufgabenliste</h3><button class="btn" onclick="openModal('task')">＋ Neue Aufgabe</button></div><div id="allTasks" class="tasklist"></div></div></section>
+
+<section class="page" id="projects"><div class="pageintro"><h2>Projekte & Ziele</h2><p>Mach aus großen Vorhaben überschaubare nächste Schritte</p></div><div class="callout"><b>Von der Idee zum Ergebnis:</b> Ein Projekt ist ein Vorhaben mit mehreren Schritten. Dein nächster konkreter Schritt ist wichtiger als ein perfekter Gesamtplan.</div><div class="grid"><div class="card c6"><div class="cardhead"><h3>Meine Projekte</h3><button class="btn" onclick="openModal('project')">＋ Projekt</button></div><div id="projectList"></div></div><div class="card c6"><div class="cardhead"><h3>Meine Ziele</h3><button class="btn" onclick="openModal('goal')">＋ Ziel</button></div><div id="goalList"></div></div></div></section>
+
+<section class="page" id="vision"><div class="pageintro"><h2>Vision & Lebensrad</h2><p>Richte deinen Blick auf das Leben, das du gestalten möchtest</p></div><div class="grid"><div class="card c6"><div class="cardhead"><h3>Dein Vision Board</h3><span class="hint">Bilder austauschen</span></div><div class="visiongrid">
+ <label class="visiontile" id="vision1"><span>Wohlbefinden</span><input type="file" accept="image/*" onchange="setImage(event,'vision1')"></label>
+ <label class="visiontile" id="vision2"><span>Zuhause</span><input type="file" accept="image/*" onchange="setImage(event,'vision2')"></label>
+ <label class="visiontile" id="vision3"><span>Abenteuer</span><input type="file" accept="image/*" onchange="setImage(event,'vision3')"></label>
+ <label class="visiontile" id="vision4"><span>Wachstum</span><input type="file" accept="image/*" onchange="setImage(event,'vision4')"></label>
+ </div></div><div class="card c6"><div class="cardhead"><h3>Dein Lebensrad</h3><span class="hint">1 = niedrig · 10 = hoch</span></div><div id="wheel"></div><button class="btn" onclick="saveWheel()">Check-in speichern</button><p class="hint" id="wheelSaved"></p></div></div></section>
+
+<section class="page" id="wellness"><div class="pageintro"><h2>Gesundheit & Self-Care</h2><p>Bewegung, Erholung und kleine Dinge, die dir guttun</p></div><div class="grid">
+ <div class="card c6"><div class="cardhead"><h3>Bewegung & Fitness</h3><button class="btn soft small" onclick="quickAdd('workouts','Bewegung')">＋ Eintrag</button></div><div id="workouts" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Self-Care</h3><button class="btn soft small" onclick="quickAdd('selfcare','Self-Care')">＋ Eintrag</button></div><div id="selfcare" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Schlaf & Wohlbefinden</h3><button class="btn soft small" onclick="quickAdd('wellbeing','Eintrag')">＋ Eintrag</button></div><div id="wellbeing" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Routinen & Gewohnheiten</h3><button class="btn soft small" onclick="quickAdd('habits','Gewohnheit')">＋ Routine</button></div><div id="habits" class="stack"></div></div>
+ </div></section>
+
+<section class="page" id="kitchen"><div class="pageintro"><h2>Ernährung & Küche</h2><p>Dein persönliches Rezeptbuch, Essensplanung und Einkauf</p></div><div class="grid">
+ <div class="card c12"><div class="cardhead"><h3>Mein Rezeptbuch</h3><button class="btn" onclick="openModal('recipe')">＋ Rezept hinzufügen</button></div><div id="recipes" class="recipegrid"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Essensplanung</h3><button class="btn soft small" onclick="quickAdd('meals','Mahlzeit')">＋ Mahlzeit</button></div><div id="meals" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Einkaufsliste</h3><button class="btn soft small" onclick="quickAdd('shopping','Einkaufsartikel')">＋ Artikel</button></div><div id="shopping" class="stack"></div></div>
+ <div class="card c12"><div class="cardhead"><h3>Vorratsschrank</h3><button class="btn soft small" onclick="quickAdd('pantry','Vorrat')">＋ Vorrat</button></div><div id="pantry" class="stack"></div></div>
+ </div></section>
+
+<section class="page" id="home-life"><div class="pageintro"><h2>Zuhause & Freizeit</h2><p>Ein Zuhause, das dich unterstützt, und Zeit für schöne Erlebnisse</p></div><div class="grid">
+ <div class="card c6"><div class="cardhead"><h3>Haushalt & Putzplan</h3><button class="btn soft small" onclick="quickAdd('chores','Haushaltsaufgabe')">＋ Aufgabe</button></div><div id="chores" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Reisen & Bucket List</h3><button class="btn soft small" onclick="quickAdd('bucket','Erlebnis')">＋ Idee</button></div><div id="bucket" class="stack"></div></div>
+ <div class="card c12"><div class="cardhead"><h3>Wichtige Kontakte & Notizen</h3><button class="btn soft small" onclick="quickAdd('contacts','Kontakt / Notiz')">＋ Eintrag</button></div><div id="contacts" class="stack"></div></div>
+ </div></section>
+
+<section class="page" id="growth"><div class="pageintro"><h2>Persönliches Wachstum</h2><p>Gedanken sammeln, Wissen vertiefen und Inspiration festhalten</p></div><div class="grid">
+ <div class="card c6"><div class="cardhead"><h3>Tagebuch & Gedanken</h3><button class="btn soft small" onclick="quickAdd('journal','Gedanke')">＋ Notiz</button></div><div id="journal" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Bücher & Leseliste</h3><button class="btn soft small" onclick="quickAdd('books','Buch')">＋ Buch</button></div><div id="books" class="stack"></div></div>
+ <div class="card c12"><div class="cardhead"><h3>Wissen & neue Fähigkeiten</h3><button class="btn soft small" onclick="quickAdd('skills','Lernthema')">＋ Thema</button></div><div id="skills" class="stack"></div></div>
+ </div></section>
+
+<section class="page" id="training"><div class="pageintro"><h2>MFA-Ausbildung</h2><p>Berufsschule, Betrieb, Lernfelder und Prüfungsvorbereitung</p></div><div class="callout"><b>Dein Lernbereich:</b> Sammle Themen aus Schule und Praxis, notiere Fragen und halte fest, was du wiederholen möchtest.</div><div class="grid">
+ <div class="card c6"><div class="cardhead"><h3>Lernfelder & Themen</h3><button class="btn soft small" onclick="quickAdd('learning','Lernthema')">＋ Thema</button></div><div id="learning" class="stack"></div></div>
+ <div class="card c6"><div class="cardhead"><h3>Prüfungen & Lernkontrollen</h3><button class="btn soft small" onclick="quickAdd('exams','Prüfung')">＋ Termin</button></div><div id="exams" class="stack"></div></div>
+ <div class="card c12"><div class="cardhead"><h3>Ausbildungsnachweise & Praxisnotizen</h3><button class="btn soft small" onclick="quickAdd('practice','Praxisnotiz')">＋ Notiz</button></div><div id="practice" class="stack"></div></div>
+ </div></section>
+
+<section class="page" id="capture"><div class="pageintro"><h2>Quick Capture</h2><p>Erst einmal festhalten. Sortieren kannst du später.</p></div><div class="grid"><div class="card c6"><h3>Gedanken-Parkplatz</h3><div class="field"><label>Was geht dir gerade durch den Kopf?</label><textarea id="captureText" rows="6" placeholder="Eine Idee, ein Gedanke, eine Aufgabe …"></textarea></div><div class="field"><label>Art des Eintrags</label><select id="captureType"><option value="note">Notiz / Gedanke</option><option value="task">Aufgabe</option><option value="idea">Idee</option></select></div><button class="btn" onclick="captureSave()">Festhalten</button></div><div class="card c6"><div class="cardhead"><h3>Gesammelte Einfälle</h3><span class="hint">Noch nicht sortiert</span></div><div id="captures" class="stack"></div></div></div></section>
+
+<section class="page" id="design"><div class="pageintro"><h2>Design-Werkstatt</h2><p>Gestalte deinen Planner passend zu deiner Stimmung</p></div><div class="grid">
+ <div class="card c6"><h3>Farbwelten</h3><p class="hint">Wähle eine Grundstimmung für deinen Planner</p><div class="palette">
+ <button class="swatch" style="background:#593044" title="Bordeaux Blush" onclick="setTheme('wine')"></button><button class="swatch" style="background:#536b58" title="Sage" onclick="setTheme('sage')"></button><button class="swatch" style="background:#655775" title="Lavender" onclick="setTheme('lavender')"></button><button class="swatch" style="background:#416879" title="Ocean" onclick="setTheme('ocean')"></button><button class="swatch" style="background:#8b5a4a" title="Terracotta" onclick="setTheme('terra')"></button><button class="swatch" style="background:#956a76" title="Rose" onclick="setTheme('rose')"></button>
+ </div><p class="hint" id="themeLabel">Aktuell: Bordeaux Blush</p></div>
+ <div class="card c6"><h3>Schrift</h3><p class="hint">Du kannst zwischen den integrierten Schriftstilen wechseln. Century Gothic wird verwendet, sofern sie auf deinem Gerät installiert ist.</p><div class="field"><label>Schriftart</label><select id="fontChoice" onchange="setFont(this.value)"><option value="dm">DM Sans</option><option value="century">Century Gothic</option><option value="serif">Elegante Serifenschrift</option><option value="system">Systemschrift</option></select></div></div>
+ <div class="card c12"><h3>Deine Bilder</h3><p class="hint">Die Bildflächen auf dem Dashboard und im Vision Board kannst du direkt anklicken, um eigene Bilder einzusetzen. Die Bilder werden lokal in diesem Browser gespeichert.</p></div>
+ </div></section>
+
+<div class="modalback" id="modal"><div class="modal"><h3 id="modalTitle">Eintrag hinzufügen</h3><form id="modalForm">
+ <div class="field"><label for="mName">Titel</label><input id="mName" required maxlength="120" placeholder="Was möchtest du festhalten?"></div>
+ <div class="field" id="mDateWrap"><label for="mDate">Datum (optional)</label><input id="mDate" type="date"></div>
+ <div class="field" id="mDetailWrap"><label for="mDetail">Notiz / Beschreibung</label><textarea id="mDetail" rows="3" placeholder="Weitere Gedanken …"></textarea></div>
+ <div class="field" id="recipeFields" style="display:none"><label for="mIngredients">Zutaten</label><textarea id="mIngredients" rows="3" placeholder="Zutat und Menge, jeweils in einer neuen Zeile"></textarea><label for="mSteps">Zubereitung</label><textarea id="mSteps" rows="3" placeholder="Schritte der Zubereitung"></textarea></div>
+ <div class="modalfoot"><button type="button" class="btn light" onclick="closeModal()">Abbrechen</button><button class="btn" type="submit">Speichern</button></div>
+ </form></div></div>
+</main></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const today=new Date();$('#dateText').textContent=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(today);
+const fresh={tasks:[],goals:[],projects:[],events:[],extras:{},photos:{},wheel:{},captures:[],recipes:[]};
+let db;try{db={...fresh,...JSON.parse(localStorage.getItem('lauraLifePlannerV2')||'{}')};db.extras=db.extras||{};db.photos=db.photos||{}}catch(e){db={...fresh}}
+let currentType='task';
+const titles={dashboard:'Schön, dass du da bist',calendar:'Dein Kalender',tasks:'Deine Aufgaben',projects:'Projekte & Ziele',vision:'Vision & Lebensrad',wellness:'Gesundheit & Self-Care',kitchen:'Ernährung & Küche','home-life':'Zuhause & Freizeit',growth:'Persönliches Wachstum',training:'MFA-Ausbildung',capture:'Quick Capture',design:'Design-Werkstatt'};
+function persist(){try{localStorage.setItem('lauraLifePlannerV2',JSON.stringify(db))}catch(e){alert('Der lokale Speicher ist voll. Bitte verwende kleinere Bilder oder entferne einige Bilder im Vision Board.')}render()}
+function go(id){$$('.page').forEach(p=>p.classList.toggle('active',p.id===id));$$('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('#pageTitle').textContent=titles[id]||'Life Planner';window.scrollTo({top:0,behavior:'smooth'})}
+$$('.navbtn').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const quotes=[['Du musst nicht alles heute schaffen.','Ein kleiner Schritt ist auch ein Fortschritt.'],['Heute darfst du es dir leichter machen.','Such dir eine Sache aus, die wirklich zählt.'],['Du bist nicht hinten dran.','Dein Tempo ist ein gutes Tempo.'],['Du darfst stolz auf kleine Schritte sein.','Auch Pausen gehören zu einem guten Plan.'],['Mach es nicht perfekt. Mach es auf deine Weise.','Du darfst neu anfangen, so oft du möchtest.'],['Du kannst mehr, als du dir gerade zutraust.','Fang klein an – der Rest darf wachsen.'],['Schön, dass du dir diesen Moment nimmst.','Du musst nicht alles sofort lösen.']];
+let q=quotes[Math.floor(Date.now()/86400000)%quotes.length];$('#quoteMain').textContent=q[0];$('#quoteSub').textContent=q[1];
+function openModal(type){currentType=type;$('#modalTitle').textContent={task:'Neue Aufgabe',goal:'Neues Ziel',project:'Neues Projekt',recipe:'Neues Rezept'}[type]||'Eintrag hinzufügen';$('#mName').value='';$('#mDate').value='';$('#mDetail').value='';$('#mIngredients').value='';$('#mSteps').value='';$('#recipeFields').style.display=type==='recipe'?'grid':'none';$('#mDateWrap').style.display=type==='recipe'?'none':'grid';$('#modal').classList.add('show');$('#mName').focus()}
+function closeModal(){$('#modal').classList.remove('show')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+$('#modalForm').addEventListener('submit',e=>{e.preventDefault();let x={id:Date.now(),name:$('#mName').value.trim(),date:$('#mDate').value,detail:$('#mDetail').value.trim(),done:false};if(!x.name)return;if(currentType==='task')db.tasks.push(x);if(currentType==='goal')db.goals.push(x);if(currentType==='project')db.projects.push(x);if(currentType==='recipe')db.recipes.push({...x,ingredients:$('#mIngredients').value,steps:$('#mSteps').value});persist();closeModal()});
+function taskHTML(t){return `<div class="task ${t.done?'done':''}"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><span class="tasktext">${esc(t.name)}</span>${t.date?`<span class="tag">${fmtDate(t.date)}</span>`:''}<button class="iconbtn" onclick="remove('tasks',${t.id})" aria-label="Löschen">×</button></div>`}
+function toggleTask(id){let t=db.tasks.find(x=>x.id===id);if(t)t.done=!t.done;persist()}
+function remove(type,id){db[type]=(db[type]||[]).filter(x=>x.id!==id);persist()}
+function fmtDate(d){if(!d)return'';let a=d.split('-');return a.length===3?`${a[2]}.${a[1]}.${a[0]}`:d}
+function projectHTML(p){return `<div class="projectrow"><div class="projecttop"><span class="projectname">${esc(p.name)}</span><button class="iconbtn" onclick="remove('projects',${p.id})">×</button></div>${p.detail?`<div class="hint">${esc(p.detail)}</div>`:''}<div class="progress"><i style="width:${p.done?100:12}%"></i></div></div>`}
+function simpleList(id,type){let arr=db.extras[type]||[];let el=document.getElementById(id);if(!el)return;el.innerHTML=arr.length?arr.map(x=>`<div class="itemrow"><div class="itemtop"><span>${esc(x.name)}${x.detail?`<div class="hint">${esc(x.detail)}</div>`:''}</span><span class="row-actions"><input type="checkbox" ${x.done?'checked':''} onchange="toggleExtra('${type}',${x.id})"><button class="iconbtn" onclick="deleteExtra('${type}',${x.id})">×</button></span></div></div>`).join(''):'<div class="empty">Hier ist noch Platz für deine Einträge</div>'}
+function quickAdd(type,label){let v=prompt(`${label} hinzufügen`);if(!v||!v.trim())return;db.extras[type]=db.extras[type]||[];db.extras[type].push({id:Date.now(),name:v.trim(),done:false});persist()}
+function toggleExtra(type,id){let x=(db.extras[type]||[]).find(a=>a.id===id);if(x)x.done=!x.done;persist()}
+function deleteExtra(type,id){db.extras[type]=(db.extras[type]||[]).filter(a=>a.id!==id);persist()}
+function addEvent(){let name=$('#eventTitle').value.trim(),date=$('#eventDate').value;if(!name||!date){alert('Bitte gib mindestens Titel und Datum ein.');return}db.events.push({id:Date.now(),name,date,time:$('#eventTime').value,category:$('#eventCategory').value,detail:$('#eventNote').value});$('#eventTitle').value=$('#eventDate').value=$('#eventTime').value=$('#eventNote').value='';persist()}
+function eventHTML(e){return `<div class="event"><div class="eventtime">${fmtDate(e.date)}<br>${esc(e.time||'')}</div><div><div class="eventname">${esc(e.name)}</div><div class="eventmeta">${esc(e.category||'Termin')}${e.detail?' · '+esc(e.detail):''}</div></div><button class="iconbtn" onclick="remove('events',${e.id})">×</button></div>`}
+function renderEvents(){let ev=[...(db.events||[])].sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));$('#eventList').innerHTML=ev.length?ev.map(eventHTML).join(''):'<div class="empty">Noch keine Termine eingetragen. Du kannst einen Termin hinzufügen oder eine .ics-Datei importieren.</div>';$('#dashEvents').innerHTML=ev.filter(e=>e.date>=today.toISOString().slice(0,10)).slice(0,3).map(eventHTML).join('')||'<div class="empty">Keine kommenden Termine eingetragen</div>'}
+function renderRecipes(){let el=$('#recipes');el.innerHTML=db.recipes.length?db.recipes.map(r=>`<article class="recipe"><b>${esc(r.name)}</b>${r.detail?`<p class="hint">${esc(r.detail)}</p>`:''}<small>${r.ingredients?esc(r.ingredients).replace(/\n/g,' · '):'Noch keine Zutaten ergänzt'}</small><details style="margin-top:8px"><summary class="hint">Rezept ansehen</summary><p class="hint"><b>Zubereitung</b><br>${esc(r.steps||'Noch keine Zubereitung')}</p></details><button class="iconbtn" onclick="remove('recipes',${r.id})">Rezept löschen ×</button></article>`).join(''):'<div class="empty">Deine Lieblingsrezepte bekommen hier ihren Platz</div>'}
+function render(){let tasks=db.tasks||[];$('#dashTasks').innerHTML=tasks.filter(t=>!t.done).slice(0,5).map(taskHTML).join('')||'<div class="empty">Noch nichts auf deiner Liste. Genieße den Moment ✿</div>';$('#allTasks').innerHTML=tasks.map(taskHTML).join('')||'<div class="empty">Noch keine Aufgaben angelegt</div>';$('#openCount').textContent=tasks.filter(t=>!t.done).length;$('#doneCount').textContent=tasks.filter(t=>t.done).length;$('#projectCount').textContent=db.projects.length;$('#dashProjects').innerHTML=db.projects.slice(0,4).map(projectHTML).join('')||'<div class="empty">Deine Projekte bekommen hier ihren Platz</div>';$('#projectList').innerHTML=db.projects.map(projectHTML).join('')||'<div class="empty">Noch keine Projekte angelegt</div>';$('#goalList').innerHTML=db.goals.map(g=>`<div class="itemrow"><div class="itemtop"><span><b>${esc(g.name)}</b>${g.detail?`<div class="hint">${esc(g.detail)}</div>`:''}</span><button class="iconbtn" onclick="remove('goals',${g.id})">×</button></div></div>`).join('')||'<div class="empty">Hier sammelst du, was dir wichtig ist</div>';renderEvents();renderRecipes();
+ [['workouts','workouts'],['selfcare','selfcare'],['wellbeing','wellbeing'],['habits','habits'],['meals','meals'],['shopping','shopping'],['pantry','pantry'],['chores','chores'],['bucket','bucket'],['contacts','contacts'],['journal','journal'],['books','books'],['skills','skills'],['learning','learning'],['exams','exams'],['practice','practice']].forEach(([id,type])=>simpleList(id,type));renderCaptures();applyImages()}
+function setImage(e,id){let f=e.target.files?.[0];if(!f)return;if(f.size>1300000){alert('Bitte ein Bild unter 1,3 MB verwenden, damit der lokale Speicher nicht zu schnell voll wird.');return}let r=new FileReader();r.onload=()=>{db.photos[id]=r.result;persist()};r.readAsDataURL(f)}
+function applyImages(){Object.entries(db.photos||{}).forEach(([id,url])=>{let el=document.getElementById(id);if(el)el.style.backgroundImage=`linear-gradient(#2b172522,#2b172244),url("${url}")`})}
+const wheelNames=['Gesundheit','Beziehungen','Zuhause','Ausbildung & Arbeit','Persönliche Entwicklung','Freizeit','Erholung','Alltagsorganisation'];
+function initWheel(){$('#wheel').innerHTML=wheelNames.map((n,i)=>`<label class="range"><span>${n}</span><input type="range" min="1" max="10" value="${db.wheel[i]||5}" oninput="db.wheel[${i}]=this.value;this.nextElementSibling.value=this.value"><output>${db.wheel[i]||5}</output></label>`).join('')}
+function saveWheel(){persist();$('#wheelSaved').textContent='Dein Check-in wurde gespeichert.'}
+function captureSave(){let text=$('#captureText').value.trim();if(!text)return;db.captures.push({id:Date.now(),name:text,type:$('#captureType').value});$('#captureText').value='';persist()}
+function renderCaptures(){$('#captures').innerHTML=db.captures.length?db.captures.map(x=>`<div class="itemrow"><div class="itemtop"><span>${esc(x.name)}<div class="hint">${x.type==='task'?'Aufgabe':x.type==='idea'?'Idee':'Notiz'}</div></span><span class="row-actions">${x.type==='task'?`<button class="btn light small" onclick="captureToTask(${x.id})">Als Aufgabe</button>`:''}<button class="iconbtn" onclick="remove('captures',${x.id})">×</button></span></div></div>`).join(''):'<div class="empty">Dein Gedanken-Parkplatz ist noch leer</div>'}
+function captureToTask(id){let x=db.captures.find(a=>a.id===id);if(!x)return;db.tasks.push({id:Date.now(),name:x.name,done:false});db.captures=db.captures.filter(a=>a.id!==id);persist()}
+function setTheme(t){let themes={wine:['#593044','#805267','Bordeaux Blush'],sage:['#536b58','#788b79','Sage'],lavender:['#655775','#897b9a','Lavender'],ocean:['#416879','#63899a','Ocean'],terra:['#8b5a4a','#ad7865','Terracotta'],rose:['#956a76','#b88995','Dusty Rose']};let a=themes[t];document.documentElement.style.setProperty('--wine',a[0]);document.documentElement.style.setProperty('--wine2',a[1]);$('#themeLabel').textContent='Aktuell: '+a[2];localStorage.setItem('lauraPlannerTheme',t)}
+function setFont(v){let f={dm:"'DM Sans',Arial,sans-serif",century:"'Century Gothic',CenturyGothic,AppleGothic,sans-serif",serif:"Georgia,'Times New Roman',serif",system:"system-ui,-apple-system,sans-serif"};document.body.style.fontFamily=f[v]||f.dm;localStorage.setItem('lauraPlannerFont',v)}
+function exportICS(){let events=db.events||[];if(!events.length){alert('Es gibt noch keine Termine zum Exportieren.');return}let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lauras Life Planner//DE'];events.forEach(e=>{let date=(e.date||'').replaceAll('-','');if(!date)return;let dt=date+(e.time?e.time.replace(':','')+'00':'');lines.push('BEGIN:VEVENT','UID:'+e.id+'@lauraslifeplanner','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'') ,'DTSTART'+(e.time?':'+dt:';VALUE=DATE:'+date),'SUMMARY:'+icsEscape(e.name),'DESCRIPTION:'+icsEscape((e.category||'')+' '+(e.detail||'')),'END:VEVENT')});lines.push('END:VCALENDAR');let blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'});download(blob,'lauras-life-planner.ics')}
+function icsEscape(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function download(blob,name){let a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
+function importICS(e){let f=e.target.files?.[0];if(!f)return;let r=new FileReader();r.onload=()=>{let text=String(r.result),blocks=text.split('BEGIN:VEVENT').slice(1);blocks.forEach(b=>{let get=k=>{let m=b.match(new RegExp('^'+k+'(?:;[^:]*)?:(.*)$','m'));return m?m[1].trim():''};let raw=get('DTSTART'),date=raw.slice(0,8);if(date.length!==8)return;let title=get('SUMMARY').replace(/\\,/g,',').replace(/\\n/g,' ');db.events.push({id:Date.now()+Math.random(),name:title||'Termin',date:date.slice(0,4)+'-'+date.slice(4,6)+'-'+date.slice(6,8),time:raw.length>=13?raw.slice(9,11)+':'+raw.slice(11,13):'',category:'Importiert',detail:get('DESCRIPTION')})});persist();e.target.value='';alert(blocks.length+' Kalendereinträge eingelesen (sofern ein gültiges Datum enthalten war).')};r.readAsText(f)}
+const savedTheme=localStorage.getItem('lauraPlannerTheme');if(savedTheme)setTheme(savedTheme);const savedFont=localStorage.getItem('lauraPlannerFont');if(savedFont){$('#fontChoice').value=savedFont;setFont(savedFont)}
+initWheel();render();
+</script>
+</body></html>
